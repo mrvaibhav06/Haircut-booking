@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login – QuickCut</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="light auth-page">
+
+  <div class="auth-nav">
+    <a href="login.html" class="active">Login</a>
+    <a href="signup.html">Sign Up</a>
+  </div>
+
+  <div class="auth-card">
+    <h2 class="auth-title">Welcome Back</h2>
+    <p class="auth-subtitle">Login to access your bookings and barbers</p>
+
+    <input id="email" class="auth-input" type="email" placeholder="Email" />
+    <input id="password" class="auth-input" type="password" placeholder="Password" />
+
+    <button onclick="login()" class="auth-button">Login</button>
+
+    <p class="auth-footer-text">
+      New here?
+      <a href="signup.html" class="auth-link">Create an account</a>
+    </p>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

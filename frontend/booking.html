@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Book Slot – QuickCut</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="light">
+
+  <nav class="navbar">
+    <div class="logo">✂️ QuickCut</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="booking.html">Book Slot</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="barbar.html">For Barbers</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li>
+        <button id="themeBtn" onclick="toggleTheme()">🌙</button>
+      </li>
+      <li>
+        <button class="auth-button" style="width:auto;padding:6px 14px;font-size:13px;" onclick="logout()">
+          Logout
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Book Your Haircut Slot</h1>
+        <p>Select your preferred date and time, then confirm via WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="book">
+    <h2>Booking Form</h2>
+
+    <input id="name" placeholder="Your Name" />
+    <select id="service">
+      <option>Haircut</option>
+      <option>Beard</option>
+      <option>Haircut + Beard</option>
+    </select>
+    <input type="date" id="date" />
+    <select id="time">
+      <option>10:00 AM</option>
+      <option>10:30 AM</option>
+      <option>11:00 AM</option>
+      <option>11:30 AM</option>
+    </select>
+
+    <button type="submit" onclick="bookNow()">📲 Book on WhatsApp</button>
+  </section>
+
+  <section class="barber-list">
+    <h2>Choose Your Barber 💈</h2>
+    <p>Select a barber before booking</p>
+
+    <div id="barbers">
+      <!-- Barbers will load here dynamically -->
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>📞 Contact: +91 98765 43210</p>
+    <p>📧 Email: support@quickcut.com</p>
+    <div class="social">
+      <a href="#">Instagram</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">Facebook</a>
+    </div>
+    <p class="copy">© 2026 QuickCut. All rights reserved.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
+
+

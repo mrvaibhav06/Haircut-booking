@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Haircut Booking</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+
+    <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">✂️ QuickCut</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="booking.html">Book Slot</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="barbar.html">For Barbers</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li>
+        <button id="themeBtn" onclick="toggleTheme()">🌙</button>
+      </li>
+      <li>
+        <button class="auth-button" style="width:auto;padding:6px 14px;font-size:13px;" onclick="logout()">
+          Logout
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+    <!-- HERO SECTION -->
+ <section class="hero" id="home">
+  <div class="hero-content">
+    
+    <div class="hero-text">
+      <h1>No More Waiting in Line</h1>
+      <p>Book your haircut time online and come stress-free.</p>
+      <a href="#book" class="btn">Book Slot</a>
+    </div>
+
+    <div class="hero-image">
+      <img src="image/cuttng1.jpg" alt="Haircut">
+    </div>
+
+  </div>
+</section>
+
+
+   <!-- FEATURES -->
+  <section class="features">
+    <div class="card">
+      <h3>⏰ Save Time</h3>
+      <p>No waiting. Come at your booked time.</p>
+    </div>
+    <div class="card">
+      <h3>📲 WhatsApp Booking</h3>
+      <p>Direct booking via WhatsApp. No app needed.</p>
+    </div>
+    <div class="card">
+      <h3>💈 Local Barbers</h3>
+      <p>Made for your nearby barber shops.</p>
+    </div>
+  </section>
+
+  <!-- BOOK SLOT -->
+<section class="book" id="book">
+  <h2>Book Your Slot</h2>
+
+  <input id="name" placeholder="Your Name">
+  <select id="service">
+    <option>Haircut</option>
+    <option>Beard</option>
+  </select>
+  <input type="date" id="date">
+  <select id="time">
+    <option>10:00 AM</option>
+    <option>10:30 AM</option>
+    <option>11:00 AM</option>
+  </select>
+
+  <button type="submit" onclick="bookNow()">📲 Book on WhatsApp</button>
+</section>
+
+<section class="testimonials">
+  <h2>What Customers Say 💬</h2>
+
+  <div class="testimonial-box">
+    <div class="testimonial">
+      <p>“No waiting at all. I booked from home and went directly for haircut.”</p>
+      <h4>– Rahul</h4>
+    </div>
+
+    <div class="testimonial">
+      <p>“Very useful for local barber shops. Time saving.”</p>
+      <h4>– Aman</h4>
+    </div>
+
+    <div class="testimonial">
+      <p>“WhatsApp booking is the best part. Simple and fast.”</p>
+      <h4>– Suresh</h4>
+    </div>
+  </div>
+</section>
+
+
+<!-- BARBER -->
+<!-- <section class="barber" id="barber">
+  <h2>For Barbers 💈</h2>
+  <p>No app. No cost. Only WhatsApp.</p>
+  <ul>
+    <li>✔ Get bookings on WhatsApp</li>
+    <li>✔ No waiting crowd</li>
+    <li>✔ Free forever (Phase-1)</li>
+  </ul>
+</section> -->
+<!-- BARBER LIST SECTION -->
+<section class="barber-list">
+  <h2>Choose Your Barber 💈</h2>
+  <p>Select a barber before booking</p>
+
+  <div id="barbers">
+    <!-- Barbers will load here dynamically -->
+  </div>
+</section>
+</section> <!-- FEATURES -->
+
+<section class="barber-list">
+  ...
+</section>
+
+<section class="book" id="book">
+  ...
+</section>
+
+
+
+<script src="js/app.js"></script>
+  <!-- <div class="box">
+    <h2>✂️ Haircut Booking</h2>
+
+    <input id="name" type="text" placeholder="Your Name" />
+    
+    <select id="time">
+      <option value="10:00 AM">10:00 AM</option>
+      <option value="10:30 AM">10:30 AM</option>
+      <option value="11:00 AM">11:00 AM</option>
+      <option value="11:30 AM">11:30 AM</option>
+    </select>
+
+    <button onclick="bookNow()">📲 Book on WhatsApp</button> -->
+  <!-- </div> -->
+ <footer class="footer">
+  <p>📞 Contact: +91 98765 43210</p>
+  <p>📧 Email: support@quickcut.com</p>
+
+  <div class="social">
+    <a href="#">Instagram</a>
+    <a href="#">WhatsApp</a>
+    <a href="#">Facebook</a>
+  </div>
+
+  <p class="copy">© 2026 QuickCut. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
