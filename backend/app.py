@@ -41,8 +41,15 @@ def init_db():
     conn.execute("""
         CREATE TABLE IF NOT EXISTS barbers (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
+            owner_name TEXT NOT NULL,
             shop_name TEXT NOT NULL,
-            whatsapp TEXT NOT NULL
+            address TEXT,
+            experience INTEGER,
+            staff INTEGER,
+            whatsapp TEXT NOT NULL,
+            opening_time TEXT,
+            closing_time TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
 
@@ -78,21 +85,37 @@ def init_db():
 def register_barber():
     data = request.json
 
+    owner_name = data.get("owner_name")
     shop = data.get("shop_name")
+    address = data.get("address")
+    experience = data.get("experience")
+    staff = data.get("staff")
     whatsapp = data.get("whatsapp")
+    opening_time = data.get("opening_time")
+    closing_time = data.get("closing_time")
 
-    if not shop or not whatsapp:
-        return jsonify({"error": "Missing barber details"}), 400
+    if not owner_name or not shop or not whatsapp:
+        return jsonify({"success": False, "message": "Missing required fields"}), 400
 
     conn = get_db_connection()
-    conn.execute(
-        "INSERT INTO barbers (shop_name, whatsapp) VALUES (?, ?)",
-        (shop, whatsapp)
-    )
-    conn.commit()
-    conn.close()
-
-    return jsonify({"status": "barber registered"})
+    try:
+        cursor = conn.execute(
+            """INSERT INTO barbers (owner_name, shop_name, address, experience, staff, whatsapp, opening_time, closing_time)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+            (owner_name, shop, address, experience, staff, whatsapp, opening_time, closing_time)
+        )
+        conn.commit()
+        barber_id = cursor.lastrowid
+        conn.close()
+        
+        return jsonify({
+            "success": True,
+            "message": "Barber registered successfully",
+            "barber_id": barber_id
+        })
+    except Exception as e:
+        conn.close()
+        return jsonify({"success": False, "message": str(e)}), 400
 
 
 # -------------------------
@@ -102,7 +125,7 @@ def register_barber():
 def get_barber(barber_id):
     conn = get_db_connection()
     barber = conn.execute(
-        "SELECT id, shop_name, whatsapp FROM barbers WHERE id = ?",
+        "SELECT * FROM barbers WHERE id = ?",
         (barber_id,)
     ).fetchone()
     conn.close()

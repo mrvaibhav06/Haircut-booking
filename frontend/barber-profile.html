@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Barber Profile - QuickCut</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">✂️ QuickCut</div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="booking.html">Book Slot</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="barbar.html">For Barbers</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li>
+          <button id="themeBtn" onclick="toggleTheme()">🌙</button>
+        </li>
+        <li><a href="barber-profile.html" id="profileLink">Profile</a></li>
+      </ul>
+    </nav>
+
+    <section class="barber-profile" id="barber-profile">
+      <div class="profile-container">
+        <h1>👤 Barber Profile</h1>
+        <div id="profile-details">
+          <p>Loading profile...</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>📞 Contact: +91 98765 43210</p>
+      <p>📧 Email: support@quickcut.com</p>
+      <div class="social">
+        <a href="#">Instagram</a>
+        <a href="#">WhatsApp</a>
+        <a href="#">Facebook</a>
+      </div>
+      <p class="copy">© 2026 QuickCut. All rights reserved.</p>
+    </footer>
+
+    <script>
+      // Get barber_id from URL
+      function getBarberIdFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        return params.get("barber_id");
+      }
+
+      async function loadBarberProfile() {
+        const barberId = getBarberIdFromUrl();
+        const detailsDiv = document.getElementById("profile-details");
+        if (!barberId) {
+          detailsDiv.innerHTML = "<p>Barber ID not found.</p>";
+          return;
+        }
+        try {
+          const res = await fetch(`http://127.0.0.1:5000/barber/${barberId}`);
+          const data = await res.json();
+          if (data.error) {
+            detailsDiv.innerHTML = `<p>${data.error}</p>`;
+          } else {
+            detailsDiv.innerHTML = `
+            <div class="profile-card">
+              <h2>${data.owner_name}</h2>
+              <p><strong>Shop:</strong> ${data.shop_name}</p>
+              <p><strong>Address:</strong> ${data.address || "N/A"}</p>
+              <p><strong>Experience:</strong> ${data.experience || "N/A"} years</p>
+              <p><strong>Staff:</strong> ${data.staff || "N/A"}</p>
+              <p><strong>WhatsApp:</strong> ${data.whatsapp}</p>
+              <p><strong>Opening:</strong> ${data.opening_time || "N/A"}</p>
+              <p><strong>Closing:</strong> ${data.closing_time || "N/A"}</p>
+              <p><strong>Joined:</strong> ${data.created_at ? data.created_at.split(" ")[0] : "N/A"}</p>
+            </div>
+          `;
+          }
+        } catch (e) {
+          detailsDiv.innerHTML = "<p>Failed to load profile.</p>";
+        }
+      }
+      window.onload = loadBarberProfile;
+    </script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

@@ -1,53 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>Haircut Booking</title>
-  <link rel="stylesheet" href="./css/style.css" />
-</head>
-<body>
-
-
+  <head>
+    <meta charset="UTF-8" />
+    <title>Haircut Booking</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
     <!-- NAVBAR -->
-  <nav class="navbar">
-    <div class="logo">✂️ QuickCut</div>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="booking.html">Book Slot</a></li>
-      <li><a href="services.html">Services</a></li>
-      <li><a href="barbar.html">For Barbers</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
-      <li>
-        <button id="themeBtn" onclick="toggleTheme()">🌙</button>
-      </li>
-      <li>
-        <button class="auth-button" style="width:auto;padding:6px 14px;font-size:13px;" onclick="logout()">
-          Logout
-        </button>
-      </li>
-    </ul>
-  </nav>
+    <nav class="navbar">
+      <div class="logo">✂️ QuickCut</div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="booking.html">Book Slot</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="barbar.html">For Barbers</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li>
+          <button id="themeBtn" onclick="toggleTheme()">🌙</button>
+        </li>
+        <li>
+          <button
+            class="auth-button"
+            style="width: auto; padding: 6px 14px; font-size: 13px"
+            onclick="logout()"
+          >
+            Logout
+          </button>
+        </li>
+        <li>
+          <a href="barber-profile.html" id="profileLink">Profile</a>
+        </li>
+      </ul>
+    </nav>
 
     <!-- HERO SECTION -->
- <section class="hero" id="home">
-  <div class="hero-content">
-    
-    <div class="hero-text">
-      <h1>No More Waiting in Line</h1>
-      <p>Book your haircut time online and come stress-free.</p>
-      <a href="#book" class="btn">Book Slot</a>
-    </div>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>No More Waiting in Line</h1>
+          <p>Book your haircut time online and come stress-free.</p>
+          <div class="hero-buttons">
+            <a href="#book" class="btn btn-primary">📅 Book Slot</a>
+            <a href="barbar.html" class="btn btn-secondary"
+              >💼 Barber Registration</a
+            >
+          </div>
+        </div>
 
-    <div class="hero-image">
-      <img src="image/cuttng1.jpg" alt="Haircut">
-    </div>
+        <div class="hero-image">
+          <img src="image/cuttng1.jpg" alt="Haircut" />
+        </div>
+      </div>
+    </section>
 
-  </div>
-</section>
-
-
-   <!-- FEATURES -->
+    <!-- FEATURES
   <section class="features">
     <div class="card">
       <h3>⏰ Save Time</h3>
@@ -61,28 +68,81 @@
       <h3>💈 Local Barbers</h3>
       <p>Made for your nearby barber shops.</p>
     </div>
-  </section>
+  </section> -->
 
-  <!-- BOOK SLOT -->
-<section class="book" id="book">
-  <h2>Book Your Slot</h2>
+    <!-- BOOK SLOT -->
+    <section class="book" id="book" style="display: none">
+      <div class="book-container">
+        <div class="book-header">
+          <h2>📅 Book Your Slot</h2>
+          <p>Choose your preferred date and time for your haircut</p>
+        </div>
 
-  <input id="name" placeholder="Your Name">
-  <select id="service">
-    <option>Haircut</option>
-    <option>Beard</option>
-  </select>
-  <input type="date" id="date">
-  <select id="time">
-    <option>10:00 AM</option>
-    <option>10:30 AM</option>
-    <option>11:00 AM</option>
-  </select>
+        <div class="book-form">
+          <div class="form-group">
+            <label for="name">👤 Your Name</label>
+            <input
+              id="name"
+              type="text"
+              placeholder="Enter your name"
+              required
+            />
+          </div>
 
-  <button type="submit" onclick="bookNow()">📲 Book on WhatsApp</button>
-</section>
+          <div class="form-group">
+            <label for="service">✂️ Service</label>
+            <select id="service" required>
+              <option value="">Select a service</option>
+              <option value="Haircut">Haircut</option>
+              <option value="Beard">Beard Trim</option>
+              <option value="Both">Both</option>
+            </select>
+          </div>
 
-<section class="testimonials">
+          <div class="form-group">
+            <label for="date">📆 Select Date</label>
+            <input type="date" id="date" required />
+          </div>
+
+          <div class="form-group">
+            <label for="time">⏰ Select Time</label>
+            <select id="time" required>
+              <option value="">Select a time slot</option>
+              <option value="10:00 AM">10:00 AM</option>
+              <option value="10:30 AM">10:30 AM</option>
+              <option value="11:00 AM">11:00 AM</option>
+              <option value="11:30 AM">11:30 AM</option>
+              <option value="12:00 PM">12:00 PM</option>
+              <option value="2:00 PM">2:00 PM</option>
+              <option value="3:00 PM">3:00 PM</option>
+              <option value="4:00 PM">4:00 PM</option>
+            </select>
+          </div>
+
+          <button type="submit" onclick="bookNow()" class="book-btn">
+            📲 Book on WhatsApp
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Show booking section only if a barber is selected
+      function showBookingIfBarberSelected() {
+        const bookSection = document.getElementById("book");
+        const selectedBarber =
+          localStorage.getItem("selectedBarber") ||
+          localStorage.getItem("selectedBarberId");
+        if (selectedBarber) {
+          bookSection.style.display = "";
+        } else {
+          bookSection.style.display = "none";
+        }
+      }
+      window.addEventListener("DOMContentLoaded", showBookingIfBarberSelected);
+    </script>
+
+    <!-- <section class="testimonials">
   <h2>What Customers Say 💬</h2>
 
   <div class="testimonial-box">
@@ -101,11 +161,43 @@
       <h4>– Suresh</h4>
     </div>
   </div>
-</section>
+</section> -->
 
+    <!-- GALLERY SECTION -->
+    <section class="gallery">
+      <h2>Our Work 💇‍♂️</h2>
+      <p>Beautiful haircuts from our talented barbers</p>
 
-<!-- BARBER -->
-<!-- <section class="barber" id="barber">
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="image/cuttng1.jpg" alt="Professional Haircut 1" />
+          <h3>Classic Cut</h3>
+        </div>
+        <div class="gallery-item">
+          <img src="image/cutting.jpg" alt="Professional Haircut 2" />
+          <h3>Modern Style</h3>
+        </div>
+        <div class="gallery-item">
+          <img src="image/cuttng1.jpg" alt="Professional Haircut 3" />
+          <h3>Fade Design</h3>
+        </div>
+        <div class="gallery-item">
+          <img src="image/cutting.jpg" alt="Professional Haircut 4" />
+          <h3>Trendy Look</h3>
+        </div>
+        <div class="gallery-item">
+          <img src="image/cuttng1.jpg" alt="Professional Haircut 5" />
+          <h3>Premium Cut</h3>
+        </div>
+        <div class="gallery-item">
+          <img src="image/cutting.jpg" alt="Professional Haircut 6" />
+          <h3>Signature Style</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- BARBER -->
+    <!-- <section class="barber" id="barber">
   <h2>For Barbers 💈</h2>
   <p>No app. No cost. Only WhatsApp.</p>
   <ul>
@@ -114,29 +206,86 @@
     <li>✔ Free forever (Phase-1)</li>
   </ul>
 </section> -->
-<!-- BARBER LIST SECTION -->
-<section class="barber-list">
-  <h2>Choose Your Barber 💈</h2>
-  <p>Select a barber before booking</p>
+    <!-- BARBER LIST SECTION -->
+    <section class="barber-list" id="barbers-section">
+      <div class="barber-container">
+        <div class="barber-header">
+          <h2>💈 Choose Your Barber</h2>
+          <p>Select from our experienced and talented barbers</p>
+        </div>
 
-  <div id="barbers">
-    <!-- Barbers will load here dynamically -->
-  </div>
-</section>
-</section> <!-- FEATURES -->
+        <div class="barber-grid" id="barbers">
+          <!-- Barbers will load here dynamically -->
+          <!-- Sample barber cards for demo -->
+          <div class="barber-card">
+            <div class="barber-avatar">💈</div>
+            <h3 class="barber-name">Rajesh Kumar</h3>
+            <div class="barber-info">
+              <p><span class="label">Experience:</span> 8 years</p>
+              <p><span class="label">Phone:</span> +91 98765 43210</p>
+              <p><span class="label">Rating:</span> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button
+              class="select-barber-btn"
+              onclick="selectBarber('Rajesh Kumar', '#book')"
+            >
+              Select
+            </button>
+          </div>
 
-<section class="barber-list">
-  ...
-</section>
+          <div class="barber-card">
+            <div class="barber-avatar">✂️</div>
+            <h3 class="barber-name">Amit Singh</h3>
+            <div class="barber-info">
+              <p><span class="label">Experience:</span> 5 years</p>
+              <p><span class="label">Phone:</span> +91 98765 43211</p>
+              <p><span class="label">Rating:</span> ⭐⭐⭐⭐</p>
+            </div>
+            <button
+              class="select-barber-btn"
+              onclick="selectBarber('Amit Singh', '#book')"
+            >
+              Select
+            </button>
+          </div>
 
-<section class="book" id="book">
-  ...
-</section>
+          <div class="barber-card">
+            <div class="barber-avatar">💇</div>
+            <h3 class="barber-name">Vikram Patel</h3>
+            <div class="barber-info">
+              <p><span class="label">Experience:</span> 10 years</p>
+              <p><span class="label">Phone:</span> +91 98765 43212</p>
+              <p><span class="label">Rating:</span> ⭐⭐⭐⭐⭐</p>
+            </div>
+            <button
+              class="select-barber-btn"
+              onclick="selectBarber('Vikram Patel', '#book')"
+            >
+              Select
+            </button>
+          </div>
 
+          <div class="barber-card">
+            <div class="barber-avatar">🧑</div>
+            <h3 class="barber-name">Suresh Pandey</h3>
+            <div class="barber-info">
+              <p><span class="label">Experience:</span> 6 years</p>
+              <p><span class="label">Phone:</span> +91 98765 43213</p>
+              <p><span class="label">Rating:</span> ⭐⭐⭐⭐</p>
+            </div>
+            <button
+              class="select-barber-btn"
+              onclick="selectBarber('Suresh Pandey', '#book')"
+            >
+              Select
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-
-<script src="js/app.js"></script>
-  <!-- <div class="box">
+    <script src="js/app.js"></script>
+    <!-- <div class="box">
     <h2>✂️ Haircut Booking</h2>
 
     <input id="name" type="text" placeholder="Your Name" />
@@ -149,19 +298,18 @@
     </select>
 
     <button onclick="bookNow()">📲 Book on WhatsApp</button> -->
-  <!-- </div> -->
- <footer class="footer">
-  <p>📞 Contact: +91 98765 43210</p>
-  <p>📧 Email: support@quickcut.com</p>
+    <!-- </div> -->
+    <footer class="footer">
+      <p>📞 Contact: +91 98765 43210</p>
+      <p>📧 Email: support@quickcut.com</p>
 
-  <div class="social">
-    <a href="#">Instagram</a>
-    <a href="#">WhatsApp</a>
-    <a href="#">Facebook</a>
-  </div>
+      <div class="social">
+        <a href="#">Instagram</a>
+        <a href="#">WhatsApp</a>
+        <a href="#">Facebook</a>
+      </div>
 
-  <p class="copy">© 2026 QuickCut. All rights reserved.</p>
-</footer>
-
-</body>
+      <p class="copy">© 2026 QuickCut. All rights reserved.</p>
+    </footer>
+  </body>
 </html>
